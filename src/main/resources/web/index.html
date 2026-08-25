@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Bank ATM - Premium Virtual Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Ambient Elements -->
+        <div class="bg-glow blue"></div>
+        <div class="bg-glow purple"></div>
+        
+        <header class="app-header">
+            <h1>NEXUS VIRTUAL ATM</h1>
+            <p>Experience the future of simulated banking systems</p>
+        </header>
+
+        <div class="atm-cabinet">
+            <!-- Top Section: Screen & Side Buttons -->
+            <div class="atm-top-half">
+                <div class="bank-brand">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">NEXUS BANKING</span>
+                </div>
+
+                <div class="screen-interface-layout">
+                    <!-- Left Column Buttons -->
+                    <div class="screen-buttons left">
+                        <button class="side-btn" id="btn-l1" data-side="left" data-index="1"></button>
+                        <button class="side-btn" id="btn-l2" data-side="left" data-index="2"></button>
+                        <button class="side-btn" id="btn-l3" data-side="left" data-index="3"></button>
+                        <button class="side-btn" id="btn-l4" data-side="left" data-index="4"></button>
+                    </div>
+
+                    <!-- LCD Screen Container -->
+                    <div class="lcd-monitor">
+                        <div class="crt-overlay"></div>
+                        <div class="screen-content" id="atm-screen">
+                            
+                            <!-- SCREEN 1: WELCOME SCREEN -->
+                            <div class="screen-view active" id="view-welcome">
+                                <div class="welcome-header">
+                                    <div class="pulse-ring"></div>
+                                    <h2>WELCOME</h2>
+                                </div>
+                                <p class="instruction-txt">Please insert your debit card to access transactions.</p>
+                                
+                                <div class="demo-cards-container">
+                                    <label for="demo-cards">Select Demo Card for Testing:</label>
+                                    <select id="demo-cards" class="flat-select">
+                                        <option value="1234567890123456">John Doe - Active ($5,000.00)</option>
+                                        <option value="9876543210987654">Jane Smith - Active ($10,000.00)</option>
+                                        <option value="1111222233334444">Alice Cooper - Active ($250.50)</option>
+                                        <option value="5555666677778888">Bob Marley - Blocked Card</option>
+                                    </select>
+                                </div>
+
+                                <div class="manual-card-input">
+                                    <input type="text" id="manual-card" maxlength="16" placeholder="Or enter 16-digit card number" class="flat-input">
+                                    <button id="btn-insert-card" class="action-submit-btn">Insert Card</button>
+                                </div>
+
+                                <div class="screen-footer">
+                                    <span>NEXUS ATM OS v2.4.0</span>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 2: PIN ENTRY -->
+                            <div class="screen-view" id="view-pin-entry">
+                                <h3>SECURITY PIN VERIFICATION</h3>
+                                <p class="holder-name" id="pin-holder-name">Holder: John Doe</p>
+                                <p class="instruction-txt">Please enter your 4-digit security PIN:</p>
+                                
+                                <div class="pin-display-dots">
+                                    <div class="dot" id="dot-1"></div>
+                                    <div class="dot" id="dot-2"></div>
+                                    <div class="dot" id="dot-3"></div>
+                                    <div class="dot" id="dot-4"></div>
+                                </div>
+
+                                <p class="security-warning" id="pin-attempts-warning">3 PIN entry attempts remaining.</p>
+                                
+                                <div class="keyboard-hint">
+                                    <p>Use keyboard or the ATM Pin Pad below to type. Click "ENTER" when done.</p>
+                                </div>
+
+                                <div class="screen-actions-hint">
+                                    <div class="menu-label-right pos-4">Eject Card ➜</div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 3: MAIN MENU -->
+                            <div class="screen-view" id="view-main-menu">
+                                <div class="menu-header">
+                                    <h3>HELLO, <span id="menu-holder-name">JOHN DOE</span></h3>
+                                    <p>Select your desired transaction</p>
+                                </div>
+
+                                <div class="menu-options-grid">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Balance Inquiry</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Fast Withdrawal</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Change Security PIN</div>
+                                        <div class="menu-option-row opacity-zero"><span class="bullet">◄</span> Spacer</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right">View Transactions <span class="bullet">►</span></div>
+                                        <div class="menu-option-row text-right">Deposit Cash <span class="bullet">►</span></div>
+                                        <div class="menu-option-row text-right">Exit & Eject Card <span class="bullet">►</span></div>
+                                        <div class="menu-option-row opacity-zero text-right">Spacer <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 4: BALANCE INQUIRY -->
+                            <div class="screen-view" id="view-balance">
+                                <h3>ACCOUNT BALANCE INQUIRY</h3>
+                                <div class="card-display-box">
+                                    <p class="account-lbl">Current Balance:</p>
+                                    <h1 class="balance-amt" id="balance-value">$5,000.00</h1>
+                                    <p class="account-lbl mt-15">Card Number:</p>
+                                    <p class="card-masked" id="balance-card-num">**** **** **** 3456</p>
+                                </div>
+
+                                <div class="menu-options-grid mt-30">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Back to Menu</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right">Print Receipt & Exit <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 5: FAST WITHDRAW -->
+                            <div class="screen-view" id="view-withdraw">
+                                <h3>SELECT WITHDRAWAL AMOUNT</h3>
+                                <p class="instruction-txt text-center">Select amount or choose custom value</p>
+                                
+                                <div class="menu-options-grid">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> $20.00</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> $50.00</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> $100.00</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Custom Amount</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right">$200.00 <span class="bullet">►</span></div>
+                                        <div class="menu-option-row text-right">$500.00 <span class="bullet">►</span></div>
+                                        <div class="menu-option-row text-right">Back to Menu <span class="bullet">►</span></div>
+                                        <div class="menu-option-row opacity-zero text-right">Spacer <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 6: CUSTOM WITHDRAW -->
+                            <div class="screen-view" id="view-custom-withdraw">
+                                <h3>ENTER WITHDRAWAL AMOUNT</h3>
+                                <p class="instruction-txt">Must be multiples of $10.00</p>
+                                
+                                <div class="input-display-box">
+                                    <span class="currency-symbol">$</span>
+                                    <span class="value-text" id="withdraw-amount-val">0</span>
+                                </div>
+
+                                <p class="amount-validation-msg" id="withdraw-validation-msg">Use PIN pad below to type amount.</p>
+
+                                <div class="menu-options-grid mt-20">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Clear Amount</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Cancel & Menu</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right">Confirm & Withdraw <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 7: DEPOSIT -->
+                            <div class="screen-view" id="view-deposit">
+                                <h3>DEPOSIT CASH / CHECK</h3>
+                                <p class="instruction-txt">Enter deposit amount using Pin Pad:</p>
+
+                                <div class="input-display-box">
+                                    <span class="currency-symbol">$</span>
+                                    <span class="value-text" id="deposit-amount-val">0</span>
+                                </div>
+
+                                <p class="amount-validation-msg" id="deposit-validation-msg">Insert cash into deposit envelope below and confirm.</p>
+
+                                <div class="menu-options-grid mt-20">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Clear Amount</div>
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Cancel & Menu</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right">Confirm Deposit <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 8: CHANGE PIN -->
+                            <div class="screen-view" id="view-change-pin">
+                                <h3>CHANGE SECURITY PIN</h3>
+                                <p class="instruction-txt text-center" id="pin-change-prompt">Enter current 4-digit PIN:</p>
+                                
+                                <div class="pin-display-dots">
+                                    <div class="dot" id="cp-dot-1"></div>
+                                    <div class="dot" id="cp-dot-2"></div>
+                                    <div class="dot" id="cp-dot-3"></div>
+                                    <div class="dot" id="cp-dot-4"></div>
+                                </div>
+
+                                <p class="amount-validation-msg text-center mt-10" id="pin-change-msg">Enter PIN digits using Pad.</p>
+
+                                <div class="menu-options-grid mt-15">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Cancel</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right opacity-zero">Spacer <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 9: TRANSACTIONS (MINI STATEMENT) -->
+                            <div class="screen-view" id="view-transactions">
+                                <h3>RECENT TRANSACTIONS STATEMENT</h3>
+                                
+                                <div class="transactions-list-container">
+                                    <table class="statement-table" id="statement-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Amount</th>
+                                                <th>Details</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Injected dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="menu-options-grid mt-15">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Back to Menu</div>
+                                    </div>
+                                    <div class="menu-right-options">
+                                        <div class="menu-option-row text-right">Print Receipt & Exit <span class="bullet">►</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 10: PROCESSING -->
+                            <div class="screen-view" id="view-processing">
+                                <div class="processing-loader">
+                                    <div class="spinner-ring"></div>
+                                    <div class="loader-scan"></div>
+                                </div>
+                                <h3 class="processing-title">PROCESSING TRANSACTION</h3>
+                                <p class="instruction-txt text-center">Please do not remove your card or turn off the device...</p>
+                            </div>
+
+                            <!-- SCREEN 11: DISPENSING CASH -->
+                            <div class="screen-view" id="view-dispense">
+                                <div class="cash-animation-icon">💵</div>
+                                <h3>DISPENSING CASH</h3>
+                                <p class="instruction-txt text-center">Counting cash bills, please wait...</p>
+                                <p class="instruction-txt text-center mt-10 text-glow">Please collect your cash from the slot below.</p>
+                            </div>
+
+                            <!-- SCREEN 12: CARD BLOCKED -->
+                            <div class="screen-view" id="view-blocked">
+                                <div class="error-icon">⚠️</div>
+                                <h3 class="error-title">CARD SUSPENDED</h3>
+                                <p class="error-msg" id="blocked-msg-text">Your card is blocked. This terminal is retaining the card. Contact client support.</p>
+                                
+                                <div class="menu-options-grid mt-25">
+                                    <div class="menu-left-options">
+                                        <div class="menu-option-row"><span class="bullet">◄</span> Eject Card / Exit</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 13: THANK YOU -->
+                            <div class="screen-view" id="view-thank-you">
+                                <div class="success-icon">✓</div>
+                                <h3>TRANSACTION COMPLETED</h3>
+                                <p class="instruction-txt text-center">Thank you for choosing Nexus Bank.</p>
+                                <p class="instruction-txt text-center mt-10">Please take your card and cash/receipt.</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Column Buttons -->
+                    <div class="screen-buttons right">
+                        <button class="side-btn" id="btn-r1" data-side="right" data-index="1"></button>
+                        <button class="side-btn" id="btn-r2" data-side="right" data-index="2"></button>
+                        <button class="side-btn" id="btn-r3" data-side="right" data-index="3"></button>
+                        <button class="side-btn" id="btn-r4" data-side="right" data-index="4"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Keypad, Slots -->
+            <div class="atm-bottom-half">
+                <div class="bottom-grid">
+                    
+                    <!-- PIN Keypad -->
+                    <div class="keypad-container">
+                        <div class="keypad-panel">
+                            <div class="numeric-keys">
+                                <button class="key-btn" data-key="1">1</button>
+                                <button class="key-btn" data-key="2">2</button>
+                                <button class="key-btn" data-key="3">3</button>
+                                <button class="key-btn" data-key="4">4</button>
+                                <button class="key-btn" data-key="5">5</button>
+                                <button class="key-btn" data-key="6">6</button>
+                                <button class="key-btn" data-key="7">7</button>
+                                <button class="key-btn" data-key="8">8</button>
+                                <button class="key-btn" data-key="9">9</button>
+                                <button class="key-btn empty-key"></button>
+                                <button class="key-btn" data-key="0">0</button>
+                                <button class="key-btn empty-key"></button>
+                            </div>
+                            <div class="action-keys">
+                                <button class="action-btn cancel" id="key-cancel" data-key="cancel">CANCEL</button>
+                                <button class="action-btn clear" id="key-clear" data-key="clear">CLEAR</button>
+                                <button class="action-btn enter" id="key-enter" data-key="enter">ENTER</button>
+                                <button class="action-btn empty" disabled></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slots Panel (Card, Cash, Receipt) -->
+                    <div class="slots-container">
+                        <!-- Card Slot -->
+                        <div class="slot-module">
+                            <label class="slot-label">INSERT CARD HERE</label>
+                            <div class="card-reader-slot" id="physical-card-slot">
+                                <div class="slot-opening"></div>
+                                <div class="slot-led" id="card-slot-led"></div>
+                                <div class="virtual-card" id="inserted-card">
+                                    <div class="chip"></div>
+                                    <div class="card-label">NEXUS DEBIT</div>
+                                </div>
+                            </div>
+                            <p class="slot-hint" id="card-action-text">Click "Insert Card" above to slide card in</p>
+                        </div>
+
+                        <!-- Cash Dispenser -->
+                        <div class="slot-module">
+                            <label class="slot-label">CASH DISPENSER</label>
+                            <div class="cash-dispenser-slot" id="physical-cash-slot">
+                                <div class="shutter"></div>
+                                <div class="cash-bills" id="dispensed-bills">
+                                    <div class="bill bill1">$100</div>
+                                    <div class="bill bill2">$100</div>
+                                    <div class="bill bill3">$100</div>
+                                </div>
+                            </div>
+                            <p class="slot-hint animate-pulse opacity-zero" id="cash-action-hint">Click on cash to take it</p>
+                        </div>
+
+                        <!-- Receipt Printer -->
+                        <div class="slot-module">
+                            <label class="slot-label">RECEIPT PRINTER</label>
+                            <div class="receipt-slot" id="physical-receipt-slot">
+                                <div class="printer-opening"></div>
+                                <div class="receipt-paper" id="printed-receipt">
+                                    <div class="receipt-header">
+                                        <h4>NEXUS BANK</h4>
+                                        <p>ATM TERM #8843</p>
+                                    </div>
+                                    <div class="receipt-body" id="receipt-body-content">
+                                        <!-- receipt text dynamic -->
+                                    </div>
+                                    <div class="receipt-footer">
+                                        <p>THANK YOU</p>
+                                        <p>Nexus Bank Virtual OS</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="slot-hint opacity-zero" id="receipt-action-hint">Click receipt to retrieve</p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-instructions">
+            <div class="instructions-card">
+                <h3>🛠️ Developer Instructions</h3>
+                <ul>
+                    <li>You can click card buttons, choose accounts, and perform withdrawals/deposits.</li>
+                    <li>The database will persist and manage balances dynamically in the H2 local database file.</li>
+                    <li>To test wrong pin locking, use card <strong>1234567890123456</strong> and enter incorrect pin digits 3 times.</li>
+                    <li>You can also type numbers directly on your physical computer keyboard.</li>
+                </ul>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification system for errors/success messages -->
+    <div id="toast" class="toast">ATM Notification message</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
